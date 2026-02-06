@@ -1,12 +1,13 @@
 # students/urls.py
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import StudentViewSet
+from .views import StudentAPIView, StudentDetailAPIView
 
-router = DefaultRouter()
-router.register(r'students', StudentViewSet, basename='students')
+
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('students/', StudentAPIView.as_view()),  
+
+    path('students/<int:id>/', StudentDetailAPIView.as_view()),
 ]
 
